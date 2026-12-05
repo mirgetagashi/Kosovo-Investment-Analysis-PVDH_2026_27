@@ -103,13 +103,17 @@ Kosovo-Investment-Analysis-PVDH_2026_27/
 │       ├── 06_visualization.py
 │       └── run_pipeline_c.py
 │
-├── notebooks/                      01 common · 02 Pipeline B · 03 Pipeline A · 04 Pipeline C
+├── notebooks/
+│   ├── phase_1/                    Common preprocessing and pipelines A, B, C
+│   └── phase_2/                    Pipeline B outliers and exploration
 ├── outputs/
 │   ├── tables/                     result tables of every stage (CSV)
 │   └── figures/                    figures of every stage (PNG)
 ├── tests/                          automated tests for the common stages and each pipeline
 └── docs/                           images and supporting documentation
 ```
+
+[Phase II documentation](phase_2/README.md) and [Pipeline B notebook](notebooks/phase_2/02_phase2_pipeline_b.ipynb).
 
 **Conventions**
 
@@ -303,7 +307,7 @@ December is **1.80×** an average month; January and February are the weakest. T
 
 *Total investment per month in 2019–2021 with the lockdown months labelled, the drop and recovery of every monetary category, and the recovery time of every sector. Recovery is measured against the 2019 monthly mean, not against the pre-pandemic trend.*
 
-**Notebook:** [Investment trends and evolution](notebooks/03_pipeline_a_investment_trends.ipynb).
+**Notebook:** [Investment trends and evolution](notebooks/phase_1/03_pipeline_a_investment_trends.ipynb).
 
 ---
 
@@ -353,7 +357,7 @@ Relative specialization tells a different story: Zubin Potok has transport/stora
 
 *HHI tracks municipal concentration separately for each monetary category: higher values mean greater concentration. Full-year results cover 2019–2025; the January–June series provides a comparable window for all years, including partial 2026. The dotted line represents equal shares across 38 municipalities.*
 
-**Notebook:** [Municipal concentration and sector specialization](notebooks/02_pipeline_b_geography_specialization.ipynb).
+**Notebook:** [Municipal concentration and sector specialization](notebooks/phase_1/02_pipeline_b_geography_specialization.ipynb).
 
 ---
 
@@ -400,7 +404,7 @@ By sector, **no sector is import-dominant**. Transport and storage has the highe
 
 *Import share by sector, 2019–2026 pooled. Whiskers are 95% year-stratified bootstrap intervals and capture random variation only, not the unknown origin of the mixed columns. Hatched bars mark sectors where less than 25% of the amount has a known origin.*
 
-**Notebook:** [Import dependency and investment structure](notebooks/04_pipeline_c_import_dependency.ipynb).
+**Notebook:** [Import dependency and investment structure](notebooks/phase_1/04_pipeline_c_import_dependency.ipynb).
 
 ---
 
