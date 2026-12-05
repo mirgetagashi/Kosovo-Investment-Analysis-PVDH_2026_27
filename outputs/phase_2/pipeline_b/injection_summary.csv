@@ -1,0 +1,5 @@
+scenario,method,runs,recall_mean,recall_min,recall_max
+high_investment_high_count,LOF,40,0.7875,0.5,1.0
+high_investment_high_count,kNN,40,0.7625,0.5,1.0
+high_investment_low_count,LOF,40,0.9875,0.5,1.0
+high_investment_low_count,kNN,40,0.875,0.5,1.0
