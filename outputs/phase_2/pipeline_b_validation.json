@@ -1,0 +1,19 @@
+{
+  "audited_cases": 6,
+  "audited_rows": 30,
+  "baseline_checks": {
+    "hhi": 48,
+    "location_quotient": 41952,
+    "municipal_share": 1824
+  },
+  "cases": 2833,
+  "corrections_applied": 0,
+  "decisions": {
+    "false_signal": 801,
+    "uncertain": 2032
+  },
+  "impact_status": "Phase 1 baseline retained",
+  "input_records": 124262,
+  "source_mismatches": 0,
+  "status": "PASS"
+}

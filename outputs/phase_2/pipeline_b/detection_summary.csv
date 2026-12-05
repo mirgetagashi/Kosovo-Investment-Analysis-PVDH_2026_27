@@ -1,0 +1,25 @@
+metric,method,parameter,evaluated,flagged
+local_outlier_factor,LOF k=3,1.5,302,40
+local_outlier_factor,LOF k=3,2.0,302,35
+local_outlier_factor,LOF k=3,3.0,302,26
+local_outlier_factor,LOF k=5,1.5,302,33
+local_outlier_factor,LOF k=5,2.0,302,29
+local_outlier_factor,LOF k=5,3.0,302,22
+local_outlier_factor,LOF k=8,1.5,302,34
+local_outlier_factor,LOF k=8,2.0,302,26
+local_outlier_factor,LOF k=8,3.0,302,14
+location_quotient,IQR by sector and year,1.5,13342,1650
+location_quotient,IQR by sector and year,2.0,13342,1433
+location_quotient,IQR by sector and year,3.0,13342,1153
+location_quotient,IQR global,1.5,16638,2177
+location_quotient,IQR global,2.0,16638,1870
+location_quotient,IQR global,3.0,16638,1401
+neighbor_distance,kNN k=3,1.5,302,18
+neighbor_distance,kNN k=3,2.0,302,15
+neighbor_distance,kNN k=3,3.0,302,10
+neighbor_distance,kNN k=5,1.5,302,16
+neighbor_distance,kNN k=5,2.0,302,11
+neighbor_distance,kNN k=5,3.0,302,5
+neighbor_distance,kNN k=8,1.5,302,13
+neighbor_distance,kNN k=8,2.0,302,9
+neighbor_distance,kNN k=8,3.0,302,3
