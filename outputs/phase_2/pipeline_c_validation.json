@@ -1,0 +1,26 @@
+{
+  "audited_cases": 7,
+  "audited_rows": 35,
+  "baseline_checks": {
+    "municipal_year": 2718,
+    "sector_year": 1575
+  },
+  "cases": 74,
+  "corrections_applied": 0,
+  "decisions": {
+    "false_signal": 48,
+    "uncertain": 26
+  },
+  "fragile_share_alerts": 20,
+  "impact_status": "Phase 1 baseline retained",
+  "input_records": 124262,
+  "mahalanobis_condition_number": 13.87,
+  "near_empty_profile_alerts": 25,
+  "source_mismatches": 0,
+  "status": "PASS",
+  "units": {
+    "municipality_year": 302,
+    "profiles": 151,
+    "sector_year": 159
+  }
+}

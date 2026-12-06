@@ -71,4 +71,36 @@ The [Pipeline B notebook](../notebooks/phase_2/02_phase2_pipeline_b.ipynb) runs 
 
 ## Pipeline C — Import dependency
 
-*Reserved for Pipeline C methodology, results, and notebook link.*
+Pipeline C compares **January–June across all years**, like Pipeline B. The units are **sector–year** and **municipality–year**. The main measure is the import share, `import / (import + domestic)`. The two mixed purchase/import columns stay outside it, and `identified_coverage` shows how much of the money the share describes.
+
+1. [Build the case catalogue](pipeline_c/01_case_catalogue.py). Rebuild the sector–year and municipality–year tables and reconcile every share and total against Phase I. Check the denominators: units with no identified-origin money have no share, and units below 25% coverage are marked. Build the sector–year profiles of the four amounts selected in Phase I: `log1p`, centred on the mean of the year so that growth alone does not look unusual, then standardized.
+2. [Detect and compare anomalies](pipeline_c/02_detection.py). Compare global IQR fences on the import share with fences within the unit's own 2019–2026 history. Score the profiles with LOF (3, 5 and 8 neighbours), the distance to the nearest K-Means centroid (K = 2–5) and the Mahalanobis distance with the χ² threshold at p = 0.999. Mahalanobis runs only when the covariance matrix is well conditioned. To check the detectors, shock one sector–year at a time: either all amounts ×10 (`volume_shock`) or imports ×10 and domestic purchases ÷10 (`import_shock`), with an alert budget of 5%.
+3. [Review and audit alerts](pipeline_c/03_review.py). Recompute each flagged share without its largest source row. If the share returns inside the fence, one row decides the alert and it is classified as `false_signal`. An alert with less than 25% coverage stays `uncertain`. A global alert that is normal for the unit's own history is a `false_signal`. A profile alert needs at least two of the three detectors. Trace the most exposed cases to the Excel workbook, sheet and row.
+
+### Results
+
+All **1,575 sector–year** and **2,718 municipality–year** values reconcile with Phase I. Mahalanobis is usable (condition number 13.9).
+
+| Simulated scenario | K-Means K=3 | LOF k=5 | Mahalanobis |
+|---|---:|---:|---:|
+| Imports ×10, domestic ÷10 | 65.0% | 100.0% | 100.0% |
+| All amounts ×10 | 0.0% | 32.5% | 0.0% |
+
+The profile detectors respond to a change in **structure**, not in size.
+
+The review catalogue records **74 alerts**: **48 dismissed** and **26 uncertain**.
+- **20 import-share alerts** depend on a single source row.
+- **16 of 20** municipalities above the global 62% fence have less than €150,000 of identified-origin investment.
+- All six sector–years confirmed by two or three detectors have one amount category below 1% of the profile. `log1p` makes such a category extreme by construction.
+- Zveçan (January–June 2020) shows an import share of **98.2%** on three source rows; one row holds 98.2% of the identified amount, and without it the share is 0%.
+
+All **35 source-row checks across 7 audited cases** matched the ATK Excel files. No corrections were applied, and the Phase I baseline was retained.
+
+### Run and inspect
+
+```powershell
+python -m phase_2.common.run_common_phase2
+python -m phase_2.pipeline_c.run_pipeline_c
+```
+
+The [Pipeline C notebook](../notebooks/phase_2/04_phase2_pipeline_c.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged profiles and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_c/`, with the validation report at `outputs/phase_2/pipeline_c_validation.json`.
