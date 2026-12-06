@@ -105,7 +105,7 @@ Kosovo-Investment-Analysis-PVDH_2026_27/
 │
 ├── notebooks/
 │   ├── phase_1/                    Common preprocessing and pipelines A, B, C
-│   └── phase_2/                    Pipelines A and B: outliers and exploration
+│   └── phase_2/                    Pipelines A, B and C: outliers and exploration
 ├── outputs/
 │   ├── tables/                     result tables of every stage (CSV)
 │   └── figures/                    figures of every stage (PNG)
@@ -113,7 +113,7 @@ Kosovo-Investment-Analysis-PVDH_2026_27/
 └── docs/                           images and supporting documentation
 ```
 
-[Phase II documentation](phase_2/README.md), [Pipeline A notebook](notebooks/phase_2/03_phase2_pipeline_a.ipynb) and [Pipeline B notebook](notebooks/phase_2/02_phase2_pipeline_b.ipynb).
+[Phase II documentation](phase_2/README.md), [Pipeline A notebook](notebooks/phase_2/03_phase2_pipeline_a.ipynb), [Pipeline B notebook](notebooks/phase_2/02_phase2_pipeline_b.ipynb) and [Pipeline C notebook](notebooks/phase_2/04_phase2_pipeline_c.ipynb).
 
 **Conventions**
 
