@@ -113,7 +113,7 @@ Kosovo-Investment-Analysis-PVDH_2026_27/
 └── docs/                           images and supporting documentation
 ```
 
-[Phase II documentation](phase_2/README.md), [Pipeline A notebook](notebooks/phase_2/03_phase2_pipeline_a.ipynb), [Pipeline B notebook](notebooks/phase_2/02_phase2_pipeline_b.ipynb) and [Pipeline C notebook](notebooks/phase_2/04_phase2_pipeline_c.ipynb).
+[Phase II documentation](phase_2/README.md), [Pipeline A notebook](notebooks/phase_2/01_phase2_pipeline_a.ipynb), [Pipeline B notebook](notebooks/phase_2/02_phase2_pipeline_b.ipynb) and [Pipeline C notebook](notebooks/phase_2/04_phase2_pipeline_c.ipynb).
 
 **Conventions**
 

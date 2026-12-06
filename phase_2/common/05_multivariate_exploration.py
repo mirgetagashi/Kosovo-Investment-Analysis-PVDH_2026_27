@@ -17,10 +17,12 @@ def categorical_association(left, right):
         return {"status": "insufficient_categories", "n": int(counts.to_numpy().sum())}
     statistic, pvalue, degrees, expected = chi2_contingency(counts, correction=False)
     usable = bool((expected >= 5).all())
+    n = int(counts.to_numpy().sum())
     return {"status": "ok" if usable else "sparse_expected_counts",
-            "n": int(counts.to_numpy().sum()), "degrees_of_freedom": degrees,
+            "n": n, "degrees_of_freedom": degrees,
             "minimum_expected": float(expected.min()), "chi_square": float(statistic),
-            "p_value": float(pvalue) if usable else None}
+            "p_value": float(pvalue) if usable else None,
+            "cramers_v": float(np.sqrt(statistic / (n * (min(counts.shape) - 1))))}
 
 
 def save_relationships(values, target):
