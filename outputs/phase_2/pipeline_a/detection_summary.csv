@@ -1,0 +1,21 @@
+metric,method,parameter,evaluated,flagged
+centroid_distance,K-Means K=2,1.5,90,3
+centroid_distance,K-Means K=2,2.0,90,0
+centroid_distance,K-Means K=2,3.0,90,0
+centroid_distance,K-Means K=3,1.5,90,2
+centroid_distance,K-Means K=3,2.0,90,2
+centroid_distance,K-Means K=3,3.0,90,0
+centroid_distance,K-Means K=4,1.5,90,2
+centroid_distance,K-Means K=4,2.0,90,2
+centroid_distance,K-Means K=4,3.0,90,0
+centroid_distance,K-Means K=5,1.5,90,3
+centroid_distance,K-Means K=5,2.0,90,1
+centroid_distance,K-Means K=5,3.0,90,1
+mahalanobis_distance,Mahalanobis,0.999,90,3
+residual,Grubbs residual,0.05,546,14
+value_log1p,IQR global,1.5,630,7
+value_log1p,IQR global,2.0,630,3
+value_log1p,IQR global,3.0,630,1
+value_log1p,z-score by measure,2.0,630,25
+value_log1p,z-score by measure,3.0,630,2
+value_log1p,"z-score by measure, month",2.0,630,8

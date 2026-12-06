@@ -1,0 +1,2 @@
+year,month,primary_sector,registration_status,municipality,taxpayer_count,total_investment,source_file,source_sheet,source_excel_row,case_id,grubbs_score,grubbs_threshold,share_of_month,growth_2024_with_pct,growth_2025_with_pct,growth_2024_without_pct,growth_2025_without_pct
+2024,9,Mungon aktiviteti,SH.P.K.,PRISHTINË,269,97508587.56,Investimet-2024.xlsx,OD_Investimet.rdl,12483,month:2024-09:total_investment,4.1042971807263715,3.297033411382498,0.44296835661560335,22.201802740473497,10.805641190161609,15.008178385995352,17.736401856623687

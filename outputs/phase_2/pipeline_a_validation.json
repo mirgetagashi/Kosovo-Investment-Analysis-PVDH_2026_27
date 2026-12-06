@@ -1,0 +1,16 @@
+{
+  "baseline_checks": {
+    "monthly_series": 966
+  },
+  "cases": 50,
+  "corrections_applied": 0,
+  "decisions": {
+    "false_signal": 4,
+    "genuine_event": 7,
+    "uncertain": 39
+  },
+  "impact_status": "Phase 1 baseline retained",
+  "input_records": 124262,
+  "largest_residual": "month:2024-09:total_investment",
+  "status": "PASS"
+}
