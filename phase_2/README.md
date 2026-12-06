@@ -1,20 +1,27 @@
 # Phase II — Outlier detection and data exploration
 
-Phase II uses the validated ATK investment data to detect unusual observations, review misleading alerts, and explore the data using summary statistics and multivariate analysis. The shared stage works at source-row level. Pipeline B works at municipality-year or municipality-sector-year level.
+Phase II uses the validated ATK investment data to detect unusual observations, review misleading alerts, and explore the data using summary statistics and multivariate analysis. The shared stage works at source-row level. Pipeline A works with monthly series, Pipeline B with municipality–year and municipality–sector–year units, and Pipeline C with sector–year and municipality–year units.
 
 ## Common preprocessing and validation
 
 | Module | Role |
 |---|---|
 | [01 — Domain checks](common/01_categorical_domain_outliers.py) | Checks municipality labels against the crosswalk and flags unusual category labels, negative monetary values, and positive amounts reported with zero taxpayers. Sector and registration labels retain the Phase I interpretations pending verification against an official codebook. |
-| [02 — Summary statistics](common/02_summary_statistics.py) | Reports counts, missing values, zeros, quantiles, IQR and skewness on the original and log-transformed scales. Negative values remain in the source data and are excluded from the nonnegative log summary. |
-| [03 — Univariate detection](common/03_univariate_detection.py) | Runs IQR and classical z-score on row-level total investment, in the original scale and on `log1p`. Provides a Grubbs test for use when its assumptions are supported. |
-| [04 — Multivariate detection](common/04_multivariate_detection.py) | Provides standardization and scoring functions for kNN, LOF, K-Means and Mahalanobis. Pipeline B calls kNN and LOF on municipal profiles. |
-| [05 — Multivariate exploration](common/05_multivariate_exploration.py) | Produces Pearson correlation, covariance, pairwise sample counts and scatter plots. The sector-by-registration-status chi-square check reports sparse expected counts and withholds the p-value. |
+| [02 — Summary statistics](common/02_summary_statistics.py) | Reports counts, missing values, zeros, mean, median, mode, 10% trimmed mean, quantiles, IQR, average absolute deviation (AAD), median absolute deviation (MAD) and skewness on the original and log-transformed scales. Negative values remain in the source data and are excluded from the nonnegative log summary. |
+| [03 — Univariate detection](common/03_univariate_detection.py) | Runs IQR and classical z-score on row-level total investment, in the original scale and on `log1p`, for the rows with a non-zero total. Including the 63% zero rows would let the zeros dominate the quantiles and the mean, and then no row would be flagged. Provides a Grubbs test for use when its assumptions are supported. |
+| [04 — Multivariate detection](common/04_multivariate_detection.py) | Provides standardization and scoring functions for kNN, LOF, K-Means and Mahalanobis. Pipeline A uses Mahalanobis and K-Means, Pipeline B uses kNN and LOF, and Pipeline C uses LOF, K-Means and Mahalanobis. |
+| [05 — Multivariate exploration](common/05_multivariate_exploration.py) | Produces Pearson correlation, covariance, pairwise sample counts and scatter plots. The sector-by-registration-status chi-square check reports sparse expected counts and withholds the p-value. Whether a group invested at all is tested against its sector and against its registration status (the three largest statuses, with the rest grouped). Both tables meet the expected-count rule, and Cramér's V is reported. |
 | [06 — Signal review and comparison](common/06_consensus_false_detection.py) | Records agreement between methods and preliminary review flags. Provides metrics for experiments with injected anomalies. |
 | [07 — Output validation](common/07_common_validation.py) | Checks the input hash, preserves source rows and provenance, and writes the Phase II dataset and validation report. |
 
-The verified common run preserved **124,262 rows** and flagged **7,296** for review. These are preliminary row-level flags. The technical `PASS` confirms data integrity and provenance checks.
+The verified common run preserved **124,262 rows** and flagged **7,806** for review. These are preliminary row-level flags:
+
+- **7,282 rows** have a domain signal only: unclassified or ambiguous sectors, catch-all registration statuses and negative amounts;
+- **510 rows** have a statistical signal only; another **14** have both.
+
+Among the 46,306 rows with non-zero investment, IQR on `log1p` flags **524**: 90 rows above about €9.0 million and 434 below about €64. The z-score (|z| > 3) flags **211**, all of which IQR also flags. Most statistical flags are very small totals, so they mark unusual records rather than large investments.
+
+Investment depends on the type of business. Whether a group invested is associated with its registration status (χ² = 9,198, df = 3, Cramér's V = 0.27) and its sector (χ² = 7,567, df = 22, V = 0.25). The technical `PASS` confirms data integrity and provenance checks.
 
 ## Pipeline A — Investment trends
 
@@ -37,7 +44,7 @@ python -m phase_2.common.run_common_phase2
 python -m phase_2.pipeline_a.run_pipeline_a
 ```
 
-The [Pipeline A notebook](../notebooks/phase_2/03_phase2_pipeline_a.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged months and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_a/`, with the validation report at `outputs/phase_2/pipeline_a_validation.json`.
+The [Pipeline A notebook](../notebooks/phase_2/01_phase2_pipeline_a.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged months and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_a/`, with the validation report at `outputs/phase_2/pipeline_a_validation.json`.
 
 ## Pipeline B — Municipal concentration and sector specialization
 
