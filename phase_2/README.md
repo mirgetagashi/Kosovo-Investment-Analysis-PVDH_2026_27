@@ -18,7 +18,26 @@ The verified common run preserved **124,262 rows** and flagged **7,296** for rev
 
 ## Pipeline A — Investment trends
 
-*Reserved for Pipeline A methodology, results, and notebook link.*
+Pipeline A works on the **monthly series** of the seven monetary measures, 2019 to June 2026. The cases are **measure–months** and the **monthly profile** of the six source amounts.
+
+1. [Build the case catalogue](pipeline_a/01_case_catalogue.py). Rebuild the monthly series and their seasonal decomposition, and reconcile the values and residuals against Phase I. Express each month's six amounts on the `log1p` scale relative to that year's mean. This prevents growth alone from making a month look unusual.
+2. [Detect and compare anomalies](pipeline_a/02_detection.py). Compare global IQR and z-score fences with z-scores within the same calendar month, and with Grubbs tests on the decomposition residual. The Grubbs test is repeated until no further outlier is found. Score the monthly profiles with the Mahalanobis distance, using the χ² threshold at p = 0.999, and with the distance to the nearest K-Means centroid for K = 2–5. Pipeline B uses kNN and LOF instead, so together the two pipelines cover all four multivariate methods. To check the detectors, multiply four months of the total series by 2 or 10.
+3. [Review and audit alerts](pipeline_a/03_review.py). Classify a low value in a COVID-19 lockdown month (March–May 2020) as `genuine_event`: a real decline from a different mechanism, not an error. Classify an alert from the global fences only as `false_signal` when the month is normal for its calendar month and within the residual limits. Trace the strongest residual alert to its Excel workbook, sheet and row, and report annual growth with and without that row.
+
+### Results
+
+Across five draws, Grubbs on the residual found **55%** of doubled months and the global IQR found **5%**. Both found tenfold errors: **100%** and **95%**, respectively. Mahalanobis flags three monthly profiles: April 2020, January 2021 and July 2025. The review records **7 COVID-19 events**, **4 dismissed global alerts** and **39 uncertain signals**.
+
+**September 2024** is the only month of total investment above the Grubbs critical value: **4.10 > 3.30**. Its largest row is **€97.5 million**, sector `Mungon aktiviteti`, SH.P.K., Prishtinë, or 44% of the month. Without that row, growth would be **15.0%** in 2024 instead of **22.2%**, and **17.7%** in 2025 instead of **10.8%**. No corrections were applied, and the Phase I baseline was retained.
+
+### Run and inspect
+
+```powershell
+python -m phase_2.common.run_common_phase2
+python -m phase_2.pipeline_a.run_pipeline_a
+```
+
+The [Pipeline A notebook](../notebooks/phase_2/03_phase2_pipeline_a.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged months and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_a/`, with the validation report at `outputs/phase_2/pipeline_a_validation.json`.
 
 ## Pipeline B — Municipal concentration and sector specialization
 
