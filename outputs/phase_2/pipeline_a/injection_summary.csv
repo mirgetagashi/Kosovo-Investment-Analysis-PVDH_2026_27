@@ -1,0 +1,5 @@
+scenario,method,runs,recall_mean,recall_min,recall_max,false_alerts_mean
+doubled,Grubbs residual,5,0.55,0.25,0.75,0.4
+doubled,IQR global,5,0.05,0.0,0.25,0.0
+tenfold,Grubbs residual,5,1.0,1.0,1.0,0.0
+tenfold,IQR global,5,0.95,0.75,1.0,0.0
