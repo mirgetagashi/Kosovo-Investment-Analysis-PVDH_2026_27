@@ -88,6 +88,8 @@ Pipeline C compares **January–June across all years**, like Pipeline B. The un
 
 All **1,575 sector–year** and **2,718 municipality–year** values reconcile with Phase I. Mahalanobis is usable (condition number 13.9).
 
+Across the 152 sector–years with a defined share, the mean import share is **20.8%**. It is almost unrelated to sector size (Pearson r = −0.04), so a larger sector is not more import-dependent. At the 1.5 × IQR setting, the global fence flags **20** import shares and the within-unit fence **17**. On the 151 profiles, LOF (k = 5) flags **14**, K-Means (K = 3) **7** and Mahalanobis **4**.
+
 | Simulated scenario | K-Means K=3 | LOF k=5 | Mahalanobis |
 |---|---:|---:|---:|
 | Imports ×10, domestic ÷10 | 65.0% | 100.0% | 100.0% |
@@ -110,4 +112,4 @@ python -m phase_2.common.run_common_phase2
 python -m phase_2.pipeline_c.run_pipeline_c
 ```
 
-The [Pipeline C notebook](../notebooks/phase_2/04_phase2_pipeline_c.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged profiles and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_c/`, with the validation report at `outputs/phase_2/pipeline_c_validation.json`.
+The [Pipeline C notebook](../notebooks/phase_2/03_phase2_pipeline_c.ipynb) runs both stages and displays the summaries, the detector comparison, the flagged profiles and the audited case. Tables and plots are generated under `outputs/phase_2/pipeline_c/`, with the validation report at `outputs/phase_2/pipeline_c_validation.json`.
