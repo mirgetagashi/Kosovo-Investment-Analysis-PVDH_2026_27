@@ -1,0 +1,7 @@
+scenario,method,runs,recall_mean,recall_min,recall_max
+import_shock,K-Means K=3,40,0.65,0.0,1.0
+import_shock,LOF k=5,40,1.0,1.0,1.0
+import_shock,Mahalanobis,40,1.0,1.0,1.0
+volume_shock,K-Means K=3,40,0.0,0.0,0.0
+volume_shock,LOF k=5,40,0.325,0.0,1.0
+volume_shock,Mahalanobis,40,0.0,0.0,0.0
