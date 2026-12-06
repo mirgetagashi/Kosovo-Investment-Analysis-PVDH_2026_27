@@ -33,10 +33,23 @@ def run(source, destination, reports, municipality_reference):
     exploration.save_relationships(numeric[["total_investment", "taxpayer_count", *MONEY]], reports)
     save_frame(pd.DataFrame([exploration.categorical_association(data.primary_sector, data.registration_status)]),
                reports / "sector_status_association.csv")
+    # Sector x status leaves expected counts below 5; whether a group invested at all, against its sector or its
+    # registration status (three largest statuses, the rest grouped), gives tables the chi-square test supports.
+    invested = data.total_investment.ne(0).map({True: "invested", False: "no investment"})
+    largest = data.registration_status.value_counts().index[:3]
+    status_group = data.registration_status.where(data.registration_status.isin(largest), "other")
+    save_frame(pd.DataFrame([
+        {"test": "registration status x invested", **exploration.categorical_association(status_group, invested)},
+        {"test": "sector x invested", **exploration.categorical_association(data.primary_sector, invested)},
+    ]), reports / "investment_association.csv")
 
     scores = []
     log_flags = {}
-    for scale, values in [("raw", numeric.total_investment), ("log", transformed.total_investment)]:
+    # 63% of the rows have no investment; zeros would dominate the quantiles and the mean, so the statistical
+    # detectors score only the rows with a non-zero total (log scale: positive totals).
+    nonzero = numeric.total_investment.ne(0)
+    for scale, values in [("raw", numeric.total_investment.where(nonzero)),
+                          ("log", transformed.total_investment.where(nonzero))]:
         for name, detect in [("iqr", univariate.iqr), ("z", univariate.zscore)]:
             result = detect(values)
             scores.append(data[PROVENANCE_KEY].join(result).assign(scale=scale, method=name))
