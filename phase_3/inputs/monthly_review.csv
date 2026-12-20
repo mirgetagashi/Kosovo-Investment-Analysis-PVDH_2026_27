@@ -1,0 +1,51 @@
+pipeline,case_id,metric,methods,flagged_settings,year,month,measure,decision,evidence_note
+A,month:2019-01:domestic_investment_purchases_18pct,value_log1p,z-score by measure,1,2019,1,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2019-01:investment_imports_18pct,value_log1p,z-score by measure,1,2019,1,investment_imports_18pct,uncertain,See profile and largest contributing source records.
+A,month:2019-01:investment_purchases_imports_nondeductible_vat,value_log1p,z-score by measure,1,2019,1,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2019-01:total_investment,value_log1p,z-score by measure,1,2019,1,total_investment,uncertain,See profile and largest contributing source records.
+A,month:2019-02:domestic_investment_purchases_18pct,value_log1p,z-score by measure,1,2019,2,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2019-11:domestic_investment_purchases_18pct,value_log1p,"z-score by measure, month",1,2019,11,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2020-01:investment_purchases_imports_nondeductible_vat,value_log1p,z-score by measure,1,2020,1,investment_purchases_imports_nondeductible_vat,false_signal,Normal for its calendar month and within the residual limits.
+A,month:2020-04:domestic_investment_purchases_18pct,value_log1p,z-score by measure,1,2020,4,domestic_investment_purchases_18pct,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,month:2020-04:investment_imports_18pct,value_log1p,"IQR global, z-score by measure, z-score by measure, month",3,2020,4,investment_imports_18pct,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,month:2020-04:investment_purchases_imports_nondeductible_vat,value_log1p,"IQR global, z-score by measure, z-score by measure, month",5,2020,4,investment_purchases_imports_nondeductible_vat,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,month:2020-04:total_investment,value_log1p,z-score by measure,1,2020,4,total_investment,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,month:2020-05:investment_purchases_imports_without_vat,value_log1p,z-score by measure,1,2020,5,investment_purchases_imports_without_vat,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,month:2020-08:domestic_investment_purchases_8pct,value_log1p,"z-score by measure, month",1,2020,8,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2020-12:investment_purchases_imports_nondeductible_vat,residual,Grubbs residual,1,2020,12,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2021-01:investment_purchases_imports_nondeductible_vat,residual,Grubbs residual,1,2021,1,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2021-07:investment_purchases_imports_nondeductible_vat,residual,Grubbs residual,1,2021,7,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2022-01:domestic_investment_purchases_8pct,value_log1p,"z-score by measure, month",1,2022,1,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2022-03:investment_purchases_imports_without_vat,residual,Grubbs residual,1,2022,3,investment_purchases_imports_without_vat,uncertain,See profile and largest contributing source records.
+A,month:2022-03:investment_purchases_imports_without_vat,value_log1p,z-score by measure,1,2022,3,investment_purchases_imports_without_vat,uncertain,See profile and largest contributing source records.
+A,month:2024-07:investment_imports_8pct,residual,Grubbs residual,1,2024,7,investment_imports_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-07:investment_imports_8pct,value_log1p,"z-score by measure, z-score by measure, month",2,2024,7,investment_imports_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-09:investment_purchases_imports_without_vat,residual,Grubbs residual,1,2024,9,investment_purchases_imports_without_vat,uncertain,See profile and largest contributing source records.
+A,month:2024-09:investment_purchases_imports_without_vat,value_log1p,"IQR global, z-score by measure",2,2024,9,investment_purchases_imports_without_vat,uncertain,See profile and largest contributing source records.
+A,month:2024-09:total_investment,residual,Grubbs residual,1,2024,9,total_investment,uncertain,See profile and largest contributing source records.
+A,month:2024-10:investment_imports_8pct,residual,Grubbs residual,1,2024,10,investment_imports_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-10:investment_imports_8pct,value_log1p,"IQR global, z-score by measure",2,2024,10,investment_imports_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-11:domestic_investment_purchases_8pct,residual,Grubbs residual,1,2024,11,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-11:domestic_investment_purchases_8pct,value_log1p,"IQR global, z-score by measure, z-score by measure, month",4,2024,11,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2024-12:investment_purchases_imports_nondeductible_vat,residual,Grubbs residual,1,2024,12,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2024-12:investment_purchases_imports_nondeductible_vat,value_log1p,"IQR global, z-score by measure",2,2024,12,investment_purchases_imports_nondeductible_vat,uncertain,See profile and largest contributing source records.
+A,month:2025-03:domestic_investment_purchases_18pct,residual,Grubbs residual,1,2025,3,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-03:domestic_investment_purchases_18pct,value_log1p,z-score by measure,1,2025,3,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-07:domestic_investment_purchases_8pct,residual,Grubbs residual,1,2025,7,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2025-07:domestic_investment_purchases_8pct,value_log1p,"IQR global, z-score by measure",5,2025,7,domestic_investment_purchases_8pct,uncertain,See profile and largest contributing source records.
+A,month:2025-11:investment_imports_18pct,residual,Grubbs residual,1,2025,11,investment_imports_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-11:investment_imports_18pct,value_log1p,z-score by measure,1,2025,11,investment_imports_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-12:domestic_investment_purchases_18pct,residual,Grubbs residual,1,2025,12,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-12:domestic_investment_purchases_18pct,value_log1p,z-score by measure,1,2025,12,domestic_investment_purchases_18pct,uncertain,See profile and largest contributing source records.
+A,month:2025-12:investment_imports_18pct,value_log1p,z-score by measure,1,2025,12,investment_imports_18pct,false_signal,Normal for its calendar month and within the residual limits.
+A,month:2025-12:investment_purchases_imports_without_vat,value_log1p,z-score by measure,1,2025,12,investment_purchases_imports_without_vat,false_signal,Normal for its calendar month and within the residual limits.
+A,month:2025-12:total_investment,value_log1p,z-score by measure,1,2025,12,total_investment,false_signal,Normal for its calendar month and within the residual limits.
+A,month:2026-05:investment_imports_8pct,value_log1p,"z-score by measure, z-score by measure, month",2,2026,5,investment_imports_8pct,uncertain,See profile and largest contributing source records.
+A,profile:2020-04,centroid_distance,"K-Means K=2, K-Means K=3, K-Means K=4",5,2020,4,total_investment,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,profile:2020-04,mahalanobis_distance,Mahalanobis,1,2020,4,total_investment,genuine_event,COVID-19 lockdown month (March-May 2020): a documented real decline.
+A,profile:2020-12,centroid_distance,K-Means K=2,1,2020,12,total_investment,uncertain,See profile and largest contributing source records.
+A,profile:2021-01,mahalanobis_distance,Mahalanobis,1,2021,1,total_investment,uncertain,See profile and largest contributing source records.
+A,profile:2024-09,centroid_distance,K-Means K=5,1,2024,9,total_investment,uncertain,See profile and largest contributing source records.
+A,profile:2024-11,centroid_distance,K-Means K=5,1,2024,11,total_investment,uncertain,See profile and largest contributing source records.
+A,profile:2025-07,centroid_distance,"K-Means K=2, K-Means K=3, K-Means K=4, K-Means K=5",8,2025,7,total_investment,uncertain,See profile and largest contributing source records.
+A,profile:2025-07,mahalanobis_distance,Mahalanobis,1,2025,7,total_investment,uncertain,See profile and largest contributing source records.
